@@ -4,6 +4,9 @@ Field guides for Exodigo tools, served by GitHub Pages; the site root lists them
 
 - **Hammer Box v2 · ExoTerra field guide** (Hebrew / English): `hammer-box-v2/` (`index.html` + `img/`).
   The app's "User guide" button opens it with `?lang=he|en`.
+- **ExoterraPile · foundation-depth field guide** (Hebrew / English): `pile/` (`index.html` + `img/`).
+  The app opens it instead when Settings → System is Pile. Source: `exoterra_app/docs/pile-guide/pile_guide.html`,
+  built with `python exoterra_app/tools/guide_site.py docs/pile-guide`; copy `index.html` and `img/` into `pile/`.
 
 ## Updating the ExoTerra guide
 

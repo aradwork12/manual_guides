@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExoTerra Pile Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@500&family=Rubik:wght@500;700&display=swap">
+<style>
+/* Layout: a field manual in one column, like the hammer-box guide. Each step pairs a few short lines with
+   the real phone screens; the sensor-status and message tables follow. Hebrew and English share one
+   layout, switched in place. */
+:root {
+  --bg: #eef3f0; --surface: #ffffff; --ink: #0f1714; --ink-2: #4b5a53; --line: rgba(15,23,20,.11);
+  --accent: #0f7a57; --accent-ink: #ffffff; --soft: #dfece5;
+  --good: #1d9b55; --warn: #b8770f; --bad: #c8363a; --neutral: #6c7a73; --on-status: #ffffff;
+  --phone: #121715;
+  --f-display: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Assistant", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c110f; --surface: #151c19; --ink: #e8efeb; --ink-2: #a3b2ab; --line: rgba(232,239,235,.11);
+  --accent: #4fd1a5; --accent-ink: #062016; --soft: #1b2823;
+  --good: #34c477; --warn: #f0b13e; --bad: #f06a6d; --neutral: #8a9a93; --on-status: #08110d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c110f; --surface: #151c19; --ink: #e8efeb; --ink-2: #a3b2ab; --line: rgba(232,239,235,.11);
+  --accent: #4fd1a5; --accent-ink: #062016; --soft: #1b2823;
+  --good: #34c477; --warn: #f0b13e; --bad: #f06a6d; --neutral: #8a9a93; --on-status: #08110d; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--f-body); }
+#app[data-lang="he"] .en, #app[data-lang="en"] .he { display: none !important; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.brand { font: 700 17px/1.2 var(--f-display); flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+.brand small { font: 500 13px var(--f-mono); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; background: var(--bg); }
+.lang button { font: 600 15px var(--f-body); border: 0; background: transparent; color: var(--ink-2); padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.lang button:focus-visible, summary:focus-visible, .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.hero { padding-block: 36px 8px; display: grid; gap: 12px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; }
+h3 { font-size: 19px; font-weight: 500; }
+p { margin: 0; max-width: 62ch; }
+.lead { font-size: 19px; color: var(--ink-2); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 8px 4px; }
+.toc a { text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+.toc a:hover { border-color: var(--accent); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 18px 40px; }
+section.block { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 16px; scroll-margin-top: 70px; }
+.step-head { display: flex; align-items: center; gap: 12px; }
+.num { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 19px var(--f-display); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: start; }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } section.block { padding: 18px; } }
+ol.steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 10px; }
+ol.steps li::marker { color: var(--accent); font-weight: 700; }
+ul.tips { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; color: var(--ink-2); }
+.col { display: grid; gap: 14px; min-width: 0; }
+.ui { font-weight: 700; color: var(--ink); background: var(--soft); padding: 0 6px; border-radius: 6px; white-space: nowrap; }
+@media (max-width: 560px) { .ui, .chip, .banner { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; } }
+.shots { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+figure.shot { margin: 0; width: clamp(150px, 38vw, 230px); display: grid; gap: 6px; }
+figure.shot img { width: 100%; height: auto; aspect-ratio: 600 / 1229; border-radius: 22px; border: 6px solid var(--phone); background: var(--phone); box-shadow: 0 8px 24px rgba(0,0,0,.18); display: block; }
+figure.shot figcaption { font-size: 14px; color: var(--ink-2); text-align: center; }
+
+.warnbox { border: 2px solid var(--warn); border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+.warnbox b:first-child { color: var(--warn); }
+
+details.more { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+details.more summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--accent); list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+"; font: 700 18px var(--f-mono); width: 18px; text-align: center; }
+details.more[open] summary::before { content: "−"; }
+details.more .in { padding: 0 16px 14px; display: grid; gap: 8px; color: var(--ink-2); }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th, td { text-align: start; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+.chip { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 15px; white-space: nowrap; color: var(--on-status); }
+.c-bad { background: var(--bad); } .c-warn { background: var(--warn); } .c-good { background: var(--good); } .c-neutral { background: var(--neutral); }
+.banner { display: inline-block; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 15px; color: var(--on-status); }
+
+/* Sensor status dots: the app's own colours and letters (pile/ui/ElementDrawing.kt, Cbit.kt) */
+.dot { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 700 16px var(--f-display); color: #ffffff; vertical-align: middle; flex: none; }
+.dot.ok { background: #2e7d32; } .dot.okv { border: 3px solid #2e7d32; color: #2e7d32; }
+.dot.q { border: 3px solid #8d6e63; color: #8d6e63; } .dot.w { background: #f9a825; color: #212121; }
+.dot.d { background: #616161; } .dot.s { background: #c62828; } .dot.chk { background: #ef6c00; }
+.dot.sat { background: #ad1457; } .dot.unk { background: #bdbdbd; color: #212121; }
+:root[data-theme="dark"] .dot.okv, :root[data-theme="dark"] .dot.q { background: #ffffff10; }
+.cbit td:first-child { white-space: nowrap; }
+.cbit .name { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+/* status table on a phone: status on one line, what to do on the full width below */
+@media (max-width: 560px) {
+  table.cbit thead, table.msgs thead { display: none; }
+  table.cbit tr, table.msgs tr { display: grid; }
+  table.cbit td, table.msgs td { border-bottom: 0; }
+  table.cbit td:nth-child(2), table.msgs td:nth-child(2) { padding-top: 0; border-bottom: 1px solid var(--line); }
+  table.cbit tr:last-child td:nth-child(2), table.msgs tr:last-child td:nth-child(2) { border-bottom: 0; }
+}
+
+.note { font-size: 14px; color: var(--ink-2); }
+footer { color: var(--ink-2); font-size: 14px; padding-block: 8px 40px; }
+</style>
+<style>body { margin: 0; }</style>
+</head>
+<body>
+
+<div id="app" data-lang="he" dir="rtl" lang="he">
+<div class="bar"><div class="wrap">
+  <div class="brand"><span class="he">מדריך שטח ExoTerra</span><span class="en">ExoTerra field guide</span><small>Pile · ExoterraPile</small></div>
+  <div class="lang" role="group" aria-label="Language / שפה">
+    <button type="button" id="btn-he" data-set="he" aria-pressed="true">עברית</button>
+    <button type="button" id="btn-en" data-set="en" aria-pressed="false">English</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <h1><span class="he">מדריך שטח: בדיקת עומק כלונס</span><span class="en">Field guide: pile depth test</span></h1>
+  <p class="lead he">כל מה שצוות צריך: חיבור הטלפון לקופסה, בחירת תוכנית, בדיקת החיישנים, מכות פריסה אחרי פריסה, והעלאת הריצה לענן.</p>
+  <p class="lead en">Everything a crew needs: connect the phone to the box, pick a plan, check the sensors, hit spread by spread, and upload the run to the cloud.</p>
+  <nav class="toc" aria-label="Contents">
+    <a href="#need"><span class="he">מה צריך</span><span class="en">What you need</span></a>
+    <a href="#setup"><span class="he">הגדרה ראשונה</span><span class="en">First setup</span></a>
+    <a href="#connect"><span class="he">חיבור לקופסה</span><span class="en">Connect</span></a>
+    <a href="#plans"><span class="he">תוכניות</span><span class="en">Plans</span></a>
+    <a href="#start"><span class="he">התחלת ריצה</span><span class="en">Start a run</span></a>
+    <a href="#spread"><span class="he">פריסה</span><span class="en">Spread</span></a>
+    <a href="#monitor"><span class="he">ניטור וחיישנים</span><span class="en">Monitor &amp; sensors</span></a>
+    <a href="#record"><span class="he">הקלטה</span><span class="en">Record</span></a>
+    <a href="#summary"><span class="he">סיכום וסיום</span><span class="en">Summary &amp; finish</span></a>
+    <a href="#files"><span class="he">העלאה לענן</span><span class="en">Upload</span></a>
+    <a href="#poweroff"><span class="he">כיבוי הקופסה</span><span class="en">Power off</span></a>
+    <a href="#trouble"><span class="he">תקלות והודעות</span><span class="en">Troubleshooting</span></a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. What you need -->
+<section class="block" id="need">
+  <div class="step-head"><span class="num">1</span><h2><span class="he">מה צריך</span><span class="en">What you need</span></h2></div>
+  <ul class="tips he">
+    <li><b>הקופסה</b> (ExoterraPile) על סוללה טעונה.</li>
+    <li><b>החיישנים</b> והכבלים שלהם, וחיישן הייחוס.</li>
+    <li><b>טלפון</b> עם ExoTerra בפרופיל העבודה.</li>
+    <li><b>מתאם USB-C עם Ethernet</b> וכבל רשת לשקע הרשת <b>הראשון</b> של הקופסה.</li>
+    <li><b>חשבון Exodigo</b> מחובר באפליקציה (<span class="ui">הגדרות</span> ← <span class="ui">חשבון Exodigo</span> ← <span class="ui">התחבר</span>). צריך אותו לתוכניות מהענן ולהעלאה; ההקלטה עצמה עובדת גם בלי אינטרנט.</li>
+  </ul>
+  <ul class="tips en">
+    <li><b>The box</b> (ExoterraPile) on a charged battery.</li>
+    <li><b>The sensors</b> with their cables, and the reference sensor.</li>
+    <li><b>A phone</b> with ExoTerra in the work profile.</li>
+    <li><b>A USB-C dock with Ethernet</b> and a network cable to the box's <b>first</b> network port.</li>
+    <li><b>The Exodigo account</b> signed in in the app (<span class="ui">Settings</span> → <span class="ui">Exodigo account</span> → <span class="ui">Sign in</span>). It is needed for cloud plans and uploads; recording itself works without internet.</li>
+  </ul>
+</section>
+
+<!-- 2. First setup -->
+<section class="block" id="setup">
+  <div class="step-head"><span class="num">2</span><h2><span class="he">הגדרה ראשונה בטלפון</span><span class="en">One-time phone setup</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <ol class="steps he">
+        <li>פתח את <b>ExoTerra</b> ואשר את כל ההרשאות שהיא מבקשת: מכשירים קרובים, התראות, מיקום, ובאנדרואיד חדש גם <b>רשת מקומית</b>. בלי רשת מקומית האפליקציה לא מגיעה לקופסה.</li>
+        <li>אם מופיע <span class="ui">הבלוטות׳ כבוי</span>: הקש <span class="ui">הפעל בלוטות׳</span>. האפליקציה לא נפתחת בלי בלוטות׳, גם לכלונסאות.</li>
+        <li><span class="ui">הגדרות</span> ← <span class="ui">מערכת</span> ← <span class="ui">כלונסאות</span>. הלשוניות למטה מתחלפות ל: <span class="ui">הרצה</span>, <span class="ui">תוכניות</span>, <span class="ui">קבצים</span>, <span class="ui">הגדרות</span>.</li>
+        <li>בכרטיס <span class="ui">כלונסאות</span> בהגדרות, <span class="ui">כתובת התיבה</span> היא <bdi dir="ltr">192.168.0.251:8080</bdi>. אל תשנה אותה.</li>
+      </ol>
+      <ol class="steps en">
+        <li>Open <b>ExoTerra</b> and allow every permission it asks for: Nearby devices, notifications, location and, on newer Android, <b>Local network</b>. Without Local network the app cannot reach the box.</li>
+        <li>If it shows <span class="ui">Bluetooth is off</span>: tap <span class="ui">Turn on Bluetooth</span>. The app does not open without Bluetooth, also for piles.</li>
+        <li><span class="ui">Settings</span> → <span class="ui">System</span> → <span class="ui">Pile</span>. The tabs at the bottom change to <span class="ui">Run</span>, <span class="ui">Plans</span>, <span class="ui">Files</span>, <span class="ui">Settings</span>.</li>
+        <li>In the <span class="ui">Pile</span> card of Settings, <span class="ui">Box address (host:port)</span> is <bdi dir="ltr">192.168.0.251:8080</bdi>. Do not change it.</li>
+      </ol>
+      <details class="more"><summary><span class="he">עוד בכרטיס כלונסאות</span><span class="en">More in the Pile card</span></summary>
+        <div class="in he">
+          <p>• <span class="ui">העלאה ב-Wi-Fi בלבד</span>: כבוי כברירת מחדל, כלומר ההעלאה רצה גם על נתונים סלולריים. הדלק רק אם יש מגבלת גלישה.</p>
+          <p>• <span class="ui">תחילית תוכניות ב-S3</span> ו<span class="ui">תחילית הקלטות שבוצעו ב-S3</span>: אל תשנה בלי הנחיה.</p>
+          <p>• <span class="ui">בדיקת ענן (תיקיית התוכניות)</span>: מציג את התשובה הגולמית מהענן. לשימוש כשתוכניות לא נטענות (ראה תקלות).</p>
+          <p>• <span class="ui">מדריך למשתמש</span> בהגדרות פותח את המדריך הזה.</p>
+        </div>
+        <div class="in en">
+          <p>• <span class="ui">Upload on Wi-Fi only</span>: off by default, so uploads also run over mobile data. Turn it on only if data is limited.</p>
+          <p>• <span class="ui">Plans prefix in S3</span> and <span class="ui">Executed prefix in S3</span>: do not change them unless told to.</p>
+          <p>• <span class="ui">Cloud check (plans folder)</span>: shows the cloud's raw answer. For when plans do not load (see Troubleshooting).</p>
+          <p>• <span class="ui">User guide</span> in Settings opens this guide.</p>
+        </div>
+      </details>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/settings.webp" alt="הגדרות: מערכת כלונסאות" width="600" height="1229" loading="lazy"><figcaption>הגדרות ← מערכת ← כלונסאות</figcaption></figure>
+      <figure class="shot en"><img src="img/en/settings.webp" alt="Settings: System Pile" width="600" height="1229" loading="lazy"><figcaption>Settings → System → Pile</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Connect -->
+<section class="block" id="connect">
+  <div class="step-head"><span class="num">3</span><h2><span class="he">חיבור לקופסה</span><span class="en">Connect to the box</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <ol class="steps he">
+        <li>הדלק את הקופסה (חבר את הסוללה) וחכה כדקה.</li>
+        <li>חבר את המתאם לטלפון ואת כבל הרשת שלו לשקע הרשת הראשון של הקופסה.</li>
+        <li>בלשונית <span class="ui">הרצה</span>, הפס העליון נהיה ירוק: <span class="banner c-good">קופסה …: מחוברת · בניטור</span>.</li>
+      </ol>
+      <ol class="steps en">
+        <li>Switch the box on (connect the battery) and wait about a minute.</li>
+        <li>Plug the dock into the phone and its network cable into the box's first network port.</li>
+        <li>On the <span class="ui">Run</span> tab the top bar turns green: <span class="banner c-good">Box …: connected · monitoring</span>.</li>
+      </ol>
+      <ul class="tips he">
+        <li>הנתונים הסלולריים יכולים להישאר דלוקים: האפליקציה מדברת עם הקופסה דרך הכבל לבד, ומעלה לענן דרך האינטרנט.</li>
+        <li>פס כתום <span class="banner c-warn">לא מחוברת — מתחבר מחדש…</span>: בדוק כבל, מתאם וקופסה דלוקה. ראה <a href="#trouble">תקלות</a>.</li>
+        <li>דפדפן הטלפון לא יפתח את דף הקופסה כשנתונים סלולריים או Wi-Fi דלוקים. עובדים מהאפליקציה.</li>
+        <li>המסך נשאר דלוק כל עוד הקופסה מחוברת.</li>
+      </ul>
+      <ul class="tips en">
+        <li>Mobile data can stay on: the app talks to the box over the cable by itself, and to the cloud over the internet.</li>
+        <li>Amber bar <span class="banner c-warn">not connected — reconnecting…</span>: check the cable, the dock and that the box is on. See <a href="#trouble">Troubleshooting</a>.</li>
+        <li>The phone's web browser cannot open the box page while mobile data or Wi-Fi is on. Use the app.</li>
+        <li>The screen stays on while the box is connected.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/session.webp" alt="מחוברת: הפס הירוק" width="600" height="1229" loading="lazy"><figcaption>מחוברת: פס ירוק</figcaption></figure>
+      <figure class="shot he"><img src="img/he/noconn.webp" alt="לא מחוברת: פס כתום" width="600" height="1229" loading="lazy"><figcaption>לא מחוברת: פס כתום</figcaption></figure>
+      <figure class="shot en"><img src="img/en/session.webp" alt="Connected: the green bar" width="600" height="1229" loading="lazy"><figcaption>Connected: green bar</figcaption></figure>
+      <figure class="shot en"><img src="img/en/noconn.webp" alt="Not connected: amber bar" width="600" height="1229" loading="lazy"><figcaption>Not connected: amber bar</figcaption></figure>
+    </div>
+  </div>
+  <p class="note he">צילומי המסך במדריך צולמו במערכת בדיקה, ולכן בפס מופיעה כתובת אחרת. בטלפון שלך יופיע <bdi dir="ltr">192.168.0.251:8080</bdi>.</p>
+  <p class="note en">The screenshots in this guide come from a test set-up, so the bar shows another address. On your phone it shows <bdi dir="ltr">192.168.0.251:8080</bdi>.</p>
+</section>
+
+<!-- 4. Plans -->
+<section class="block" id="plans">
+  <div class="step-head"><span class="num">4</span><h2><span class="he">תוכניות</span><span class="en">Plans</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <p class="he">תוכנית אחת = אלמנט אחד (כלונס, עמוד, קיר): גבהים, מרווח החיישנים, הפריסות וההקלטה. המהנדס מכין אותה; המפעיל בוחר אותה בשטח.</p>
+      <p class="en">One plan = one foundation element (pile, column, wall): heights, sensor spacing, the spreads and the recording. The engineer prepares it; the operator picks it in the field.</p>
+      <ol class="steps he">
+        <li>בלשונית <span class="ui">תוכניות</span>, הקש <span class="ui">רענון תוכניות מהענן</span> כשיש אינטרנט. התוכניות נשמרות בטלפון ועובדות גם בלי קליטה (<span class="ui">עותק לא מקוון, נכון ל־…</span>).</li>
+        <li>תוכנית שהגיעה כקובץ (מייל, וואטסאפ): <span class="ui">ייבוא קובץ תוכנית</span>.</li>
+        <li>הקשה על תוכנית פותחת: <span class="ui">פתיחה בריצה</span>, <span class="ui">עריכה</span>, <span class="ui">שכפול</span>, <span class="ui">ייצוא לקובץ</span>, <span class="ui">הסרה מהטלפון</span>.</li>
+        <li><span class="ui">תוכנית חדשה</span> או <span class="ui">עריכה</span>: מלא את השדות ← <span class="ui">שמירת התוכנית</span>. אזהרות אף פעם לא חוסמות שמירה.</li>
+      </ol>
+      <ol class="steps en">
+        <li>On the <span class="ui">Plans</span> tab, tap <span class="ui">Refresh plans from the cloud</span> while there is internet. Plans are kept on the phone and work without signal (<span class="ui">Offline copy, as of …</span>).</li>
+        <li>A plan that came as a file (mail, chat): <span class="ui">Import plan file</span>.</li>
+        <li>Tap a plan for: <span class="ui">Open in Run</span>, <span class="ui">Edit</span>, <span class="ui">Duplicate</span>, <span class="ui">Export file</span>, <span class="ui">Remove from phone</span>.</li>
+        <li><span class="ui">New plan</span> or <span class="ui">Edit</span>: fill in the fields → <span class="ui">Save plan</span>. Warnings never block saving.</li>
+      </ol>
+      <ul class="tips he">
+        <li><span class="chip c-warn">⇡ ממתינה להעלאה</span>: תוכנית שנשמרה או יובאה בלי אינטרנט. היא עולה לענן לבד כשיש חיבור.</li>
+        <li><span class="ui">הסרה מהטלפון</span> מוחקת רק את העותק בטלפון; התוכנית בענן וריצות שבוצעו לא נפגעות.</li>
+      </ul>
+      <ul class="tips en">
+        <li><span class="chip c-warn">⇡ Waiting to upload</span>: a plan saved or imported without internet. It goes to the cloud by itself once online.</li>
+        <li><span class="ui">Remove from phone</span> removes only the phone's copy; the plan in the cloud and runs already done are not touched.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/plans.webp" alt="לשונית תוכניות" width="600" height="1229" loading="lazy"><figcaption>לשונית תוכניות</figcaption></figure>
+      <figure class="shot he"><img src="img/he/editor.webp" alt="עריכת תוכנית" width="600" height="1229" loading="lazy"><figcaption>עריכת תוכנית</figcaption></figure>
+      <figure class="shot en"><img src="img/en/plans.webp" alt="Plans tab" width="600" height="1229" loading="lazy"><figcaption>Plans tab</figcaption></figure>
+      <figure class="shot en"><img src="img/en/editor.webp" alt="Edit plan" width="600" height="1229" loading="lazy"><figcaption>Edit plan</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Start a run -->
+<section class="block" id="start">
+  <div class="step-head"><span class="num">5</span><h2><span class="he">התחלת ריצה: סשן, תוכנית, אלמנט</span><span class="en">Start a run: session, plan, element</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <p class="he">לשונית <span class="ui">הרצה</span> מובילה שלב אחרי שלב (המספר בכותרת). מהשלב השלישי, הפס <b>פריסות · מכות</b> מראה כמה בוצע מתוך התוכנית.</p>
+      <p class="en">The <span class="ui">Run</span> tab leads step by step (the number is in the title). From step 3 on, the <b>Spreads · hits</b> bar shows how much of the plan is done.</p>
+      <ol class="steps he">
+        <li><b>1 · סשן</b> (מסך בפרק 3): <span class="ui">מפעיל</span>, <span class="ui">מספר סידורי של הערכה</span> (הקופסה ממלאת אותו), <span class="ui">הצמדה</span> (גורילה / שעווה), <span class="ui">ראש פטיש</span> (מתכת / גומי), <span class="ui">חיישנים בערכה</span> ← <span class="ui">הבא: בחירת תוכנית</span>. נשמר לריצה הבאה.</li>
+        <li><b>2 · בחירת תוכנית</b>: הקש על התוכנית. אפשר גם <span class="ui">פתיחת קובץ תוכנית</span>, או בלי תוכנית: הקלד <span class="ui">אתר</span> ← <span class="ui">התחלה ללא תוכנית</span> (את הערכים מקלידים בשלב הבא).</li>
+        <li><b>3 · אלמנט</b>: השרטוט מראה את האלמנט, הקרקע, חיישן הייחוס, נקודת המכה ואת חיישני הפריסה הבאה, כל אחד עם הסטטוס שלו. בדוק שהשרטוט תואם את השטח. אפשר לשנות כל ערך; השינוי נרשם בריצה ← <span class="ui">הבא: פריסה 1</span>.</li>
+      </ol>
+      <ol class="steps en">
+        <li><b>1 · Session</b> (screen in section 3): <span class="ui">Operator</span>, <span class="ui">Kit serial</span> (the box fills it in), <span class="ui">Attachment</span> (Gorilla / Wax), <span class="ui">Hammer head</span> (Metal / Rubber), <span class="ui">Sensors in kit</span> → <span class="ui">Next: pick a plan</span>. Kept for the next run.</li>
+        <li><b>2 · Pick a plan</b>: tap the plan. Or <span class="ui">Open plan file</span>, or no plan: type the <span class="ui">Site</span> → <span class="ui">Start without a plan</span> (you type the values on the next step).</li>
+        <li><b>3 · Element</b>: the drawing shows the element, the ground, the reference sensor, the hit point and the next spread's sensors, each with its status. Check that the drawing matches reality. Any value can be changed; the change is recorded in the run → <span class="ui">Next: spread 1</span>.</li>
+      </ol>
+      <div class="warnbox he"><b>שינוי הייחוס באמצע ריצה</b><p>שינוי ערוץ הייחוס או גובה הייחוס אחרי שהתחילה פריסה סוגר את הריצה כמבוטלת (הנתונים נשמרים) ופותח ריצה חדשה מפריסה 1. צריך להקליד שוב את גובה הייחוס.</p></div>
+      <div class="warnbox en"><b>Changing the reference mid-run</b><p>Changing the reference channel or height after a spread has started closes the run as aborted (its data is kept) and opens a new run at spread 1. Type the reference height again.</p></div>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/pick.webp" alt="בחירת תוכנית" width="600" height="1229" loading="lazy"><figcaption>2 · בחירת תוכנית</figcaption></figure>
+      <figure class="shot he"><img src="img/he/element.webp" alt="אלמנט: שרטוט וחיישנים" width="600" height="1229" loading="lazy"><figcaption>3 · אלמנט</figcaption></figure>
+      <figure class="shot en"><img src="img/en/pick.webp" alt="Pick a plan" width="600" height="1229" loading="lazy"><figcaption>2 · Pick a plan</figcaption></figure>
+      <figure class="shot en"><img src="img/en/element.webp" alt="Element: drawing and sensors" width="600" height="1229" loading="lazy"><figcaption>3 · Element</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Spread -->
+<section class="block" id="spread">
+  <div class="step-head"><span class="num">6</span><h2><span class="he">פריסה</span><span class="en">Spread</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <p class="he">פריסה = מצב אחד של החיישנים על האלמנט. חיישן הייחוס נשאר באותו מקום לכל הריצה; שאר החיישנים עולים פריסה אחרי פריסה.</p>
+      <p class="en">A spread = one placement of the sensors on the element. The reference sensor stays at the same point for the whole run; the other sensors move up spread by spread.</p>
+      <ol class="steps he">
+        <li>הצמד את החיישנים כמו בשרטוט, מהתחתון למעלה, במרווח שבתוכנית.</li>
+        <li><b>4 · פריסה</b>: בדוק <span class="ui">תחתון (ס"מ)</span>, <span class="ui">חיישנים</span>, <span class="ui">מכות</span>. מדוד את גובה החיישן העליון והקלד ב<span class="ui">עליון, נמדד (ס"מ)</span>.</li>
+        <li>השווה <span class="ui">אורך צפוי / נמדד</span>. הפרש של יותר מ-15% מקבל אזהרה.</li>
+        <li>אזהרה? תקן את ההצבה או את הערכים. אם זה נכון כך: סמן <span class="ui">לאשר את האזהרה ולהמשיך</span> (האישור נשמר בריצה).</li>
+        <li><span class="ui">התחלת ניטור (מומלץ)</span>. (<span class="ui">הקלטה עכשיו (בלי ניטור)</span> מדלג על בדיקת החיישנים.)</li>
+      </ol>
+      <ol class="steps en">
+        <li>Fix the sensors as in the drawing, from the bottom up, at the plan's spacing.</li>
+        <li><b>4 · Spread</b>: check <span class="ui">Bottom (cm)</span>, <span class="ui">Sensors</span>, <span class="ui">Hits</span>. Measure the height of the top sensor and type it in <span class="ui">Top, measured (cm)</span>.</li>
+        <li>Compare <span class="ui">Length expected / measured</span>. More than 15% off gets a warning.</li>
+        <li>A warning? Fix the set-up or the values. If it is right as it is: tick <span class="ui">Accept this warning and go on</span> (the acceptance is saved in the run).</li>
+        <li><span class="ui">Start monitor (recommended)</span>. (<span class="ui">Record now (skip monitor)</span> skips the sensor check.)</li>
+      </ol>
+      <ul class="tips he">
+        <li>הכפתורים אפורים עד שכל אזהרה מתוקנת או מאושרת.</li>
+        <li><span class="ui">זיכרון קופסה לפריסה זו</span>: כמה מקום ההקלטות יתפסו בקופסה עד שיעברו לטלפון.</li>
+      </ul>
+      <ul class="tips en">
+        <li>The buttons stay grey until every warning is fixed or accepted.</li>
+        <li><span class="ui">Box memory for this spread</span>: how much room the recordings take in the box until they reach the phone.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/spread.webp" alt="פריסה: גבהים" width="600" height="1229" loading="lazy"><figcaption>4 · פריסה</figcaption></figure>
+      <figure class="shot he"><img src="img/he/warning.webp" alt="אזהרה ואישור" width="600" height="1229" loading="lazy"><figcaption>אזהרה: לתקן או לאשר</figcaption></figure>
+      <figure class="shot en"><img src="img/en/spread.webp" alt="Spread: heights" width="600" height="1229" loading="lazy"><figcaption>4 · Spread</figcaption></figure>
+      <figure class="shot en"><img src="img/en/warning.webp" alt="Warning and accept" width="600" height="1229" loading="lazy"><figcaption>A warning: fix or accept</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Monitor -->
+<section class="block" id="monitor">
+  <div class="step-head"><span class="num">7</span><h2><span class="he">ניטור, מכת בדיקה וסטטוס חיישנים</span><span class="en">Monitor, test hit and sensor status</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <ol class="steps he">
+        <li><b>5 · ניטור</b>: כל חיישן מופיע בשרטוט וברשימה עם אות, צבע, גובה ופס עוצמה. חכה שכולם יהיו <span class="dot ok">✓</span>.</li>
+        <li>הקש על חיישנים ברשימה כדי לבחור אילו גרפים יוצגו (בלי בחירה: ארבעת הראשונים).</li>
+        <li><span class="ui">מכת בדיקה</span>, ואז הכה <b>פעם אחת</b> באלמנט תוך 15 שניות. לא נשמר כלום. מופיעים הגרפים, והבדיקה הניסיונית <span class="ui">סדר החיישנים</span> (למשל <span class="ui">הסדר נראה תקין</span> או חיישנים שנראים מוחלפים).</li>
+        <li>חיישן תקול באמת? ב<span class="ui">חיישנים תקולים</span> סמן <span class="ui">ערוץ N (…): לאשר תקלה</span>. אפשר להקליט גם עם חיישן תקול.</li>
+        <li><span class="ui">הקלטה (דריכת הקופסה)</span>.</li>
+      </ol>
+      <ol class="steps en">
+        <li><b>5 · Monitor</b>: every sensor shows in the drawing and the list with a letter, a colour, its height and a level bar. Wait until all are <span class="dot ok">✓</span>.</li>
+        <li>Tap sensors in the list to choose which graphs show (none chosen: the first four).</li>
+        <li><span class="ui">Test hit</span>, then hit the element <b>once</b> within 15 s. Nothing is saved. The graphs show, and the experimental <span class="ui">Sensor order</span> check (for example <span class="ui">Order looks right</span>, or sensors that look swapped).</li>
+        <li>A sensor really faulty? Under <span class="ui">Faulty sensors</span> tick <span class="ui">Channel N (…): confirm faulty</span>. You can record with a faulty sensor.</li>
+        <li><span class="ui">Record (arm the box)</span>.</li>
+      </ol>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/monitor.webp" alt="ניטור: סטטוס חיישנים" width="600" height="1229" loading="lazy"><figcaption>5 · ניטור</figcaption></figure>
+      <figure class="shot he"><img src="img/he/faulty.webp" alt="מכת בדיקה וחיישנים תקולים" width="600" height="1229" loading="lazy"><figcaption>מכת בדיקה, אישור תקלה</figcaption></figure>
+      <figure class="shot en"><img src="img/en/monitor.webp" alt="Monitor: sensor status" width="600" height="1229" loading="lazy"><figcaption>5 · Monitor</figcaption></figure>
+      <figure class="shot en"><img src="img/en/faulty.webp" alt="Test hit and faulty sensors" width="600" height="1229" loading="lazy"><figcaption>Test hit, confirm faulty</figcaption></figure>
+    </div>
+  </div>
+
+  <h3><span class="he">סטטוס החיישנים</span><span class="en">Sensor status</span></h3>
+  <div class="tablewrap"><table class="cbit">
+    <thead><tr><th><span class="he">סטטוס</span><span class="en">Status</span></th><th><span class="he">מה לעשות</span><span class="en">What to do</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="name"><span class="dot ok">✓</span><span class="he">תקין</span><span class="en">OK</span></span></td>
+        <td><span class="he">החיישן נדלק והתייצב. מוכן.</span><span class="en">The sensor switched on and settled. Ready.</span></td></tr>
+      <tr><td><span class="name"><span class="dot okv">○</span><span class="he">תקין (לא מאומת)</span><span class="en">OK (unverified)</span></span></td>
+        <td><span class="he">יש אות, אבל הקופסה לא ראתה את החיישן נדלק. עשה מכת בדיקה: אם החיישן מראה את המכה, הוא בסדר.</span><span class="en">There is signal, but the box did not see the sensor switch on. Do a test hit: if the sensor shows the hit, it is fine.</span></td></tr>
+      <tr><td><span class="name"><span class="dot q">q</span><span class="he">שקט (לא מאומת)</span><span class="en">Quiet (not verified)</span></span></td>
+        <td><span class="he">שקט מאוד. כך נראה גם חיישן תקין על אלמנט שקט, וגם כניסה ריקה. עשה מכת בדיקה; אין מכה בגרף: בדוק את הכבל.</span><span class="en">Very quiet. A good sensor on a quiet element looks like this, and so does an empty input. Do a test hit; no hit in its graph: check the cable.</span></td></tr>
+      <tr><td><span class="name"><span class="dot w">W</span><span class="he">מתחמם</span><span class="en">Warming up</span></span></td>
+        <td><span class="he">חיישן שזה עתה חובר או הודלק. חכה כ-30 שניות; הוא יעבור לתקין.</span><span class="en">A sensor just plugged in or switched on. Wait about 30 s; it turns OK.</span></td></tr>
+      <tr><td><span class="name"><span class="dot d">D</span><span class="he">מנותק</span><span class="en">Disconnected</span></span></td>
+        <td><span class="he">אין חיישן בכניסה. חבר מחדש את הכבל בשני הצדדים. נשאר D: סמן <span class="ui">לאשר תקלה</span> וכתוב הערה.</span><span class="en">No sensor on the input. Re-plug the cable at both ends. Still D: tick <span class="ui">confirm faulty</span> and write a note.</span></td></tr>
+      <tr><td><span class="name"><span class="dot s">S</span><span class="he">קצר / תקלה</span><span class="en">Short / fault</span></span></td>
+        <td><span class="he">קצר או חיישן/כבל פגום. החלף כבל או חיישן.</span><span class="en">A short or a faulty sensor or cable. Swap the cable or the sensor.</span></td></tr>
+      <tr><td><span class="name"><span class="dot chk">?</span><span class="he">לבדוק (השתנה)</span><span class="en">Check (changed)</span></span></td>
+        <td><span class="he">האות קפץ: חיישן נותק או חובר בזמן העבודה. בדוק את החיבור וחכה כ-30 שניות.</span><span class="en">The signal jumped: a sensor was unplugged or plugged while running. Check the connection and wait about 30 s.</span></td></tr>
+      <tr><td><span class="name"><span class="dot sat">!</span><span class="he">רוויה</span><span class="en">Saturated</span></span></td>
+        <td><span class="he">הכניסה הגיעה לקצה הטווח. הכה חלש יותר; אם חוזר בלי מכה, בדוק את החיישן.</span><span class="en">The input reached full scale. Hit softer; if it comes back without a hit, check the sensor.</span></td></tr>
+      <tr><td><span class="name"><span class="dot unk">–</span><span class="he">לא ידוע</span><span class="en">Unknown</span></span></td>
+        <td><span class="he">עוד לא נבדק. חכה כמה שניות.</span><span class="en">Not judged yet. Wait a few seconds.</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tips he">
+    <li>D, S, ? ו-! מסומנים אוטומטית ברשימת <span class="ui">חיישנים תקולים</span>; רק מה שאתה מסמן נרשם כתקלה מאושרת. מסמנים בכל פריסה מחדש.</li>
+    <li>בזמן שהקופסה דרוכה או מקליטה, הסטטוסים קפואים (<i>המצבים קפואים בזמן שהקופסה דרוכה או מקליטה.</i>).</li>
+    <li>חיישן הייחוס מסומן <span class="ui">ייחוס</span>. אם הוא אושר כתקול מופיעה אזהרה: עדיף לתקן לפני ההקלטה.</li>
+  </ul>
+  <ul class="tips en">
+    <li>D, S, ? and ! are listed by themselves under <span class="ui">Faulty sensors</span>; only what you tick is saved as confirmed faulty. Tick again in every spread.</li>
+    <li>While the box is armed or recording, the statuses are frozen (<i>Statuses are frozen while the box is armed or recording.</i>).</li>
+    <li>The reference sensor is marked <span class="ui">REF</span>. If it is confirmed faulty a warning shows: better fix it before recording.</li>
+  </ul>
+</section>
+
+<!-- 8. Record -->
+<section class="block" id="record">
+  <div class="step-head"><span class="num">8</span><h2><span class="he">הקלטה: המכות</span><span class="en">Record: the hits</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <ol class="steps he">
+        <li><b>6 · הקלטה</b>: המסגרת אדומה ו<span class="banner c-bad">● מקליטה</span>. הקופסה דרוכה.</li>
+        <li>הכה באלמנט. כל מכה הופכת להקלטה, והמונה <span class="ui">מכות 3/5</span> עולה לבד. חכה שהמונה יעלה לפני המכה הבאה.</li>
+        <li>הקלטות עוברות לטלפון תוך כדי: <span class="ui">בטלפון x מתוך y MB</span>. פס כתום <span class="ui">הטלפון אוסף…</span> הוא תקין.</li>
+        <li>מכה לא טובה? <span class="ui">ביטול המכה האחרונה</span> ← <span class="ui">לבטל</span>, והכה שוב. המכה נשמרת ומסומנת מבוטלת; המספר שלה לא חוזר.</li>
+        <li>כשהמונה מלא: <span class="ui">סיכום פריסה</span> (עוצר את הקופסה). <span class="ui">עצירה</span> עוצר בלי לעבור מסך.</li>
+      </ol>
+      <ol class="steps en">
+        <li><b>6 · Record</b>: the frame is red and <span class="banner c-bad">● REC</span> runs. The box is armed.</li>
+        <li>Hit the element. Each hit becomes a recording and the counter <span class="ui">hits 3/5</span> moves by itself. Wait for the counter to move before the next hit.</li>
+        <li>Recordings move to the phone as you go: <span class="ui">Phone has x of y MB</span>. An amber <span class="ui">The phone is collecting…</span> is normal.</li>
+        <li>A bad hit? <span class="ui">Discard last hit</span> → <span class="ui">Discard</span>, and hit again. The hit is kept, marked discarded; its number is not reused.</li>
+        <li>When the counter is full: <span class="ui">Spread summary</span> (stops the box). <span class="ui">STOP</span> stops without leaving the screen.</li>
+      </ol>
+      <div class="warnbox he"><b>שים לב בחלון הביטול</b><p>הכפתורים דומים: <span class="ui">לבטל</span> מבטל את המכה, <span class="ui">ביטול</span> סוגר את החלון בלי לשנות כלום.</p></div>
+      <ul class="tips he">
+        <li><span class="ui">הקופסה החמיצה (לא דרוכה): N</span>: מכה שהגיעה כשהקופסה לא הייתה מוכנה. היא לא הוקלטה: הכה שוב.</li>
+        <li><span class="ui">הקופסה ממתינה שהטלפון יאסוף…</span>: זיכרון הקופסה מלא. הקופסה לא דרוכה עד שהטלפון אוסף; אל תכה עד שההודעה נעלמת.</li>
+        <li>תוכנית במצב <b>רציף</b>: מהניטור <span class="ui">מעבר להקלטה</span>, ואז <span class="ui">התחלה</span> … <span class="ui">עצירה</span>; כל המכות בהקלטה אחת לפריסה.</li>
+      </ul>
+      <ul class="tips en">
+        <li><span class="ui">Missed by the box (not armed): N</span>: a hit that came while the box was not ready. It was not recorded: hit again.</li>
+        <li><span class="ui">Box waiting for the phone to collect…</span>: the box memory is full. The box is not armed until the phone collects; do not hit until the message is gone.</li>
+        <li>A plan in <b>Continuous</b> mode: from the monitor <span class="ui">Go to record</span>, then <span class="ui">START</span> … <span class="ui">STOP</span>; all hits go in one recording per spread.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/record.webp" alt="הקלטה: מונה מכות" width="600" height="1229" loading="lazy"><figcaption>6 · הקלטה</figcaption></figure>
+      <figure class="shot he"><img src="img/he/discard.webp" alt="ביטול המכה האחרונה" width="600" height="1229" loading="lazy"><figcaption>ביטול המכה האחרונה</figcaption></figure>
+      <figure class="shot en"><img src="img/en/record.webp" alt="Record: hit counter" width="600" height="1229" loading="lazy"><figcaption>6 · Record</figcaption></figure>
+      <figure class="shot en"><img src="img/en/discard.webp" alt="Discard the last hit" width="600" height="1229" loading="lazy"><figcaption>Discard the last hit</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Summary and finish -->
+<section class="block" id="summary">
+  <div class="step-head"><span class="num">9</span><h2><span class="he">סיכום פריסה, פריסה הבאה, סיום</span><span class="en">Spread summary, next spread, finish</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <ol class="steps he">
+        <li><b>7 · סיכום פריסה</b>: כל הקלטה עם המצב שלה (נשמרה / מבוטלת) והבדיקה שלה (<span class="chip c-good">תקינה</span> <span class="chip c-warn">לא מאומתת</span> <span class="chip c-bad">פגומה</span>).</li>
+        <li>בדוק את <span class="ui">חיישנים תקולים</span> וכתוב <span class="ui">הערות</span> על הפריסה (מה היה חריג).</li>
+        <li><span class="ui">לפריסה הבאה</span>: זמין רק כשכל ההקלטות כבר בטלפון. העבר את החיישנים וחזור לפרק 6.</li>
+        <li>בסוף: <span class="ui">סיום ריצה</span>, הערות לריצה ← <span class="ui">סיום ריצה</span>. הריצה נסגרת ונכנסת לתור ההעלאה.</li>
+        <li><b>8 · סיום</b>: סיכום הריצה. אפשר לצאת; ההעלאה רצה ברקע. <span class="ui">ריצה חדשה</span> לאלמנט הבא.</li>
+      </ol>
+      <ol class="steps en">
+        <li><b>7 · Spread summary</b>: each recording with its state (Kept / Discarded) and its check (<span class="chip c-good">OK</span> <span class="chip c-warn">UNVERIFIED</span> <span class="chip c-bad">BAD</span>).</li>
+        <li>Check <span class="ui">Faulty sensors</span> and write <span class="ui">Notes</span> on the spread (anything unusual).</li>
+        <li><span class="ui">Next spread</span>: available only when every recording is on the phone. Move the sensors and go back to section 6.</li>
+        <li>At the end: <span class="ui">Finish run</span>, run notes → <span class="ui">Finish run</span>. The run is closed and queued for upload.</li>
+        <li><b>8 · Finish</b>: the run's summary. You can leave; the upload runs in the background. <span class="ui">New run</span> for the next element.</li>
+      </ol>
+      <details class="more"><summary><span class="he">מה המילים אומרות</span><span class="en">What the words mean</span></summary>
+        <div class="in he">
+          <p>• <b>תקינה</b>: ההקלטה שלמה. <b>לא מאומתת</b>: לא נראה אובדן, אבל חלק מהבדיקה לא רץ. <b>פגומה</b>: נראה אובדן נתונים; הקובץ נשמר בכל זאת. כמה הקלטות פגומות: <span class="ui">חזרה על הפריסה</span>.</p>
+          <p>• <b>מבוטלת</b>: מכה שביטלת. נשמרת ומועלית, מסומנת, ולא נספרת.</p>
+          <p>• <b>הוחלפה</b>: מכות של פריסה שחזרת עליה (<span class="ui">חזרה על הפריסה</span>). נשמרות ומועלות.</p>
+          <p>• <b>תועה (לא מכה; נשמרה)</b>: הקלטה שהקופסה עשתה כשלא הייתה פריסה פתוחה (למשל הקופסה נשארה דרוכה). נשמרת ומועלית, לא נספרת כמכה.</p>
+          <p>• שום דבר לא נמחק: כל הקלטה עולה לענן, והמטא-דאטה אומרת מה נספר.</p>
+        </div>
+        <div class="in en">
+          <p>• <b>OK</b>: the recording is complete. <b>UNVERIFIED</b>: no loss seen, but part of the check could not run. <b>BAD</b>: a data loss was seen; the file is kept anyway. Several BAD: <span class="ui">Redo spread</span>.</p>
+          <p>• <b>Discarded</b>: a hit you discarded. Kept and uploaded, flagged, not counted.</p>
+          <p>• <b>Superseded</b>: hits of a spread you redid (<span class="ui">Redo spread</span>). Kept and uploaded.</p>
+          <p>• <b>Stray (not a hit; kept)</b>: a recording the box made while no spread was open (for example the box stayed armed). Kept and uploaded, not counted as a hit.</p>
+          <p>• Nothing is deleted: every recording goes to the cloud, and the metadata says what counts.</p>
+        </div>
+      </details>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/summary.webp" alt="סיכום פריסה" width="600" height="1229" loading="lazy"><figcaption>7 · סיכום פריסה</figcaption></figure>
+      <figure class="shot he"><img src="img/he/finish.webp" alt="סיום ריצה" width="600" height="1229" loading="lazy"><figcaption>8 · סיום</figcaption></figure>
+      <figure class="shot en"><img src="img/en/summary.webp" alt="Spread summary" width="600" height="1229" loading="lazy"><figcaption>7 · Spread summary</figcaption></figure>
+      <figure class="shot en"><img src="img/en/finish.webp" alt="Finish" width="600" height="1229" loading="lazy"><figcaption>8 · Finish</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Upload -->
+<section class="block" id="files">
+  <div class="step-head"><span class="num">10</span><h2><span class="he">אחרי הריצה: העלאה וזיכרון הקופסה</span><span class="en">After the run: upload and box memory</span></h2></div>
+  <div class="split">
+    <div class="col">
+      <ol class="steps he">
+        <li>ההעלאה מתחילה לבד, ברקע, כשיש אינטרנט (גם סלולרי), וממשיכה גם כשהמסך כבוי.</li>
+        <li>לשונית <span class="ui">קבצים</span>: כל ריצה עם מצב ההעלאה שלה: <span class="chip c-warn">⇡ בתור: x מתוך y קבצים הועלו</span>, ובסוף <span class="chip c-good">☁ הועלתה …</span>.</li>
+        <li><span class="ui">העלאה עכשיו</span> מנסה מיד. <span class="ui">נדרשת התחברות (הגדרות)</span>: התחבר לחשבון Exodigo, וההעלאה ממשיכה.</li>
+        <li>ריצות נשארות בטלפון גם אחרי ההעלאה. <span class="ui">מחיקה</span> רק כשצריך מקום; ריצה שלא הועלתה מבקשת אישור שני.</li>
+      </ol>
+      <ol class="steps en">
+        <li>The upload starts by itself, in the background, whenever there is internet (mobile data too), and goes on with the screen off.</li>
+        <li><span class="ui">Files</span> tab: each run with its upload state: <span class="chip c-warn">⇡ Queued: x of y files uploaded</span>, then <span class="chip c-good">☁ Uploaded …</span>.</li>
+        <li><span class="ui">Upload now</span> tries at once. <span class="ui">Sign-in needed (Settings)</span>: sign in to the Exodigo account and the upload goes on.</li>
+        <li>Runs stay on the phone after the upload. <span class="ui">Delete</span> only to make room; a run that is not uploaded asks a second time.</li>
+      </ol>
+      <div class="warnbox he"><b>אל תכבה את הקופסה לפני שההקלטות בטלפון</b>
+        <p>ההקלטות נשמרות רק בזיכרון (RAM) של הקופסה, עד שהטלפון קיבל ובדק אותן; אז הקופסה משחררת אותן. כיבוי לפני כן מאבד אותן. לפני הכיבוי: <span class="ui">בטלפון x מתוך x MB</span> מלא, ובקבצים אין <span class="chip c-bad">▣ עדיין בקופסה</span>. ואז מכבים מהאפליקציה: <a href="#poweroff">פרק 11</a>.</p></div>
+      <div class="warnbox en"><b>Do not switch the box off before the recordings are on the phone</b>
+        <p>Recordings are held only in the box's memory (RAM) until the phone has received and checked them; then the box frees them. Switching off before that loses them. Before switching off: <span class="ui">Phone has x of x MB</span> is full, and Files shows no <span class="chip c-bad">▣ Still on the box</span>. Then power off from the app: <a href="#poweroff">section 11</a>.</p></div>
+      <ul class="tips he">
+        <li><span class="chip c-bad">▣ עדיין בקופסה: N</span>: חבר שוב את הקופסה (דלוקה, אותו כבל), והטלפון ימשיך לאסוף.</li>
+        <li><span class="chip c-warn">⚠ N הקלטות לא נאספו</span>: <span class="ui">לנסות לאסוף שוב</span> כשהקופסה מחוברת. אם הן אבדו, הריצה עולה בלעדיהן ורשומות כחסרות.</li>
+      </ul>
+      <ul class="tips en">
+        <li><span class="chip c-bad">▣ Still on the box: N</span>: connect the box again (on, same cable) and the phone goes on collecting.</li>
+        <li><span class="chip c-warn">⚠ N recordings could not be collected</span>: <span class="ui">Retry collecting</span> with the box connected. If they are lost, the run uploads without them, listed as missing.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="shot he"><img src="img/he/files.webp" alt="לשונית קבצים: ריצות והעלאה" width="600" height="1229" loading="lazy"><figcaption>קבצים: ריצות והעלאה</figcaption></figure>
+      <figure class="shot en"><img src="img/en/files.webp" alt="Files tab: runs and upload" width="600" height="1229" loading="lazy"><figcaption>Files: runs and upload</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Power off -->
+<section class="block" id="poweroff">
+  <div class="step-head"><span class="num">11</span><h2><span class="he">סוף היום: כיבוי הקופסה לפני הוצאת הסוללה</span><span class="en">End of the day: power off before removing the battery</span></h2></div>
+  <div class="warnbox he"><b>תמיד לכבות מהאפליקציה לפני שמוציאים את הסוללה</b><p>הוצאת סוללה מקופסה דולקת יכולה לקטוע שמירה ולאבד הקלטות שעוד לא הגיעו לטלפון.</p></div>
+  <div class="warnbox en"><b>Always power off from the app before removing the battery</b><p>Pulling the battery from a running box can cut a save short and lose recordings that have not reached the phone.</p></div>
+  <ol class="steps he">
+    <li>ודא שכל ההקלטות בטלפון: <span class="ui">בטלפון x מתוך x MB</span> מלא.</li>
+    <li>בשלב <b>1 · סשן</b> או <b>8 · סיום</b> של לשונית <span class="ui">הרצה</span>, גלול למטה לכרטיס <span class="ui">כיבוי המערכת</span> (מופיע כשהקופסה מחוברת).</li>
+    <li>הקש <span class="ui">כיבוי המערכת</span> ← בחלון <span class="ui">לכבות את המערכת?</span> הקש <span class="ui">כיבוי</span>.</li>
+    <li>הכרטיס מראה <span class="ui">המערכת בתהליך כיבוי. עדיין לא להוציא את הסוללה.</span> אל תיגע בסוללה.</li>
+    <li>כשמופיע <span class="ui">המערכת הפסיקה לענות ונכבית…</span>: חכה שהנורה הירוקה <b>RUN</b> בפאנל הקדמי של הקופסה תכבה (לפחות 30 שניות).</li>
+    <li>רק עכשיו נתק את הסוללה, ואחר כך את כבל הרשת. להפעלה מחדש: חבר שוב את הסוללה.</li>
+  </ol>
+  <ol class="steps en">
+    <li>Make sure every recording is on the phone: <span class="ui">Phone has x of x MB</span> is full.</li>
+    <li>On step <b>1 · Session</b> or <b>8 · Finish</b> of the <span class="ui">Run</span> tab, scroll down to the <span class="ui">Box power</span> card (it shows while the box is connected).</li>
+    <li>Tap <span class="ui">Power off the box</span> → in <span class="ui">Power off the box?</span> tap <span class="ui">Power off</span>.</li>
+    <li>The card shows <span class="ui">The box is shutting down. Do not remove the battery yet.</span> Leave the battery alone.</li>
+    <li>When it shows <span class="ui">The box has stopped answering and is switching off…</span>: wait until the green <b>RUN</b> light on the box's front panel is off (at least 30 seconds).</li>
+    <li>Only now disconnect the battery, then the network cable. To start again: reconnect the battery.</li>
+  </ol>
+  <ul class="tips he">
+    <li><span class="ui">במערכת עדיין יש הקלטות שהטלפון לא משך…</span>: כיבוי עכשיו יאבד אותן. הקש <span class="ui">להמתין</span>, השאר את הטלפון מחובר עד שהטלפון אוסף אותן, ואז כבה שוב. <span class="ui">לכבות בכל זאת</span> רק אם ויתרת עליהן.</li>
+    <li><span class="ui">המערכת לא כבתה: …</span>: הקופסה מסרבת בזמן הקלטה או שמירה. עצור את ההקלטה, חכה כמה שניות ונסה שוב.</li>
+    <li><span class="ui">אי אפשר לכבות את המערכת הזו מהאפליקציה…</span>: הקופסה הזו לא מוגדרת לכיבוי מרחוק. ודא שכל ההקלטות בטלפון, חכה 10 שניות ורק אז נתק את הסוללה, ודווח.</li>
+  </ul>
+  <ul class="tips en">
+    <li><span class="ui">The box still holds recordings the phone has not collected…</span>: powering off now loses them. Tap <span class="ui">Wait</span>, keep the phone connected until it has collected them, then power off again. <span class="ui">Power off anyway</span> only if you have given up on them.</li>
+    <li><span class="ui">The box did not power off: …</span>: the box refuses while it records or saves. Stop the recording, wait a few seconds and try again.</li>
+    <li><span class="ui">This box cannot be powered off from the app…</span>: this box is not set up for remote power-off. Make sure every recording is on the phone, wait 10 seconds, only then disconnect the battery, and report it.</li>
+  </ul>
+</section>
+
+<!-- Troubleshooting -->
+<section class="block" id="trouble">
+  <h2><span class="he">תקלות והודעות</span><span class="en">Troubleshooting and messages</span></h2>
+  <div class="tablewrap"><table class="msgs">
+    <thead><tr><th><span class="he">מה רואים</span><span class="en">What you see</span></th><th><span class="he">מה לעשות</span><span class="en">What to do</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="banner c-warn"><span class="he">קופסה …: לא מחוברת — מתחבר מחדש…</span><span class="en">Box …: not connected — reconnecting…</span></span></td>
+        <td><span class="he">הקופסה דלוקה כבר דקה? הכבל בשקע הרשת <b>הראשון</b> של הקופסה, והמתאם מחובר היטב לטלפון? באנדרואיד חדש מופיע גם <span class="ui">פתיחת הגדרות האפליקציה</span>: שם הרשאות ← <b>רשת מקומית</b> (או מכשירים קרובים) ← אשר.</span>
+          <span class="en">Has the box been on for a minute? Is the cable in the box's <b>first</b> network port, and the dock firmly in the phone? On newer Android the bar also shows <span class="ui">Open app settings</span>: there Permissions → <b>Local network</b> (or Nearby devices) → Allow.</span></td></tr>
+      <tr><td><b><span class="he">לא התקבלה מכת בדיקה תוך 15 שניות…</span><span class="en">No test hit came within 15 s…</span></b></td>
+        <td><span class="he">הקש שוב <span class="ui">מכת בדיקה</span> והכה מיד בנקודת המכה, קצת חזק יותר.</span><span class="en">Tap <span class="ui">Test hit</span> again and hit right away at the hit point, a little harder.</span></td></tr>
+      <tr><td><b><span class="he">לא ניתן לקרוא את התוכניות מהענן (…)</span><span class="en">Could not read the plans from the cloud (…)</span></b></td>
+        <td><span class="he"><b>נדרשת התחברות</b>: הגדרות ← חשבון Exodigo ← התחבר. <b>אין אינטרנט</b>: התוכניות שבטלפון עובדות. עדיין לא נטען: <span class="ui">הגדרות</span> ← <span class="ui">כלונסאות</span> ← <span class="ui">בדיקת ענן (תיקיית התוכניות)</span>, צלם את התשובה ושלח למהנדס. בינתיים: ייבוא קובץ תוכנית.</span>
+          <span class="en"><b>sign-in needed</b>: Settings → Exodigo account → Sign in. <b>no internet</b>: the plans on the phone work. Still nothing: <span class="ui">Settings</span> → <span class="ui">Pile</span> → <span class="ui">Cloud check (plans folder)</span>, screenshot the answer and send it to the engineer. Meanwhile: import a plan file.</span></td></tr>
+      <tr><td><b><span class="he">עדיין אי אפשר לקרוא תוכניות מ־S3 — השתמשו בקובצי תוכנית</span><span class="en">Plans can't be read from S3 yet — use plan files</span></b></td>
+        <td><span class="he">המהנדס מייצא את התוכנית לקובץ ושולח; אצלך: <span class="ui">ייבוא קובץ תוכנית</span>.</span><span class="en">The engineer exports the plan to a file and sends it; on your phone: <span class="ui">Import plan file</span>.</span></td></tr>
+      <tr><td><b><span class="he">חיישן D או q</span><span class="en">A sensor shows D or q</span></b></td>
+        <td><span class="he">ראה <a href="#monitor">סטטוס החיישנים</a>. D: חבר מחדש; נשאר: לאשר תקלה + הערה. q: מכת בדיקה מכריעה.</span><span class="en">See <a href="#monitor">Sensor status</a>. D: re-plug; if it stays: confirm faulty + a note. q: a test hit decides.</span></td></tr>
+      <tr><td><b><span class="he">עדיין לא: הקופסה מקליטה או שהקלטות עדיין בדרך לטלפון.</span><span class="en">Not yet: the box is capturing or recordings are still coming to the phone.</span></b></td>
+        <td><span class="he">חכה שהפס <span class="ui">בטלפון</span> יתמלא, ואז <span class="ui">לפריסה הבאה</span>.</span><span class="en">Wait until the <span class="ui">On the phone</span> bar is full, then <span class="ui">Next spread</span>.</span></td></tr>
+      <tr><td><b><span class="he">הקופסה עדיין דרוכה מהפריסה הקודמת…</span><span class="en">The box is still armed from the last spread…</span></b></td>
+        <td><span class="he"><span class="ui">עצירת הקופסה</span>, ואז המשך.</span><span class="en"><span class="ui">STOP the box</span>, then go on.</span></td></tr>
+      <tr><td><b><span class="he">נשאר מעט מקום בטלפון…</span><span class="en">Phone storage is low…</span></b></td>
+        <td><span class="he">בקבצים: העלה, ואז מחק ריצות ישנות שכבר <b>הועלו</b>. אפשר גם לפנות תמונות וסרטונים.</span><span class="en">In Files: upload, then delete old runs that are already <b>uploaded</b>. Clearing photos and videos helps too.</span></td></tr>
+      <tr><td><b><span class="he">נדרשת התחברות (הגדרות) — ההעלאה ממתינה</span><span class="en">Sign-in needed (Settings) — the upload waits</span></b></td>
+        <td><span class="he">הגדרות ← חשבון Exodigo ← התחבר (בפרופיל העבודה). שום דבר לא אבד.</span><span class="en">Settings → Exodigo account → Sign in (work profile). Nothing is lost.</span></td></tr>
+      <tr><td><b><span class="he">אין אינטרנט: ההעלאות יתחילו מעצמן כשיחזור</span><span class="en">No internet: uploads start by themselves when it is back</span></b></td>
+        <td><span class="he">אין מה לעשות. אם <span class="ui">העלאה ב-Wi-Fi בלבד</span> דלוק, ההעלאה מחכה ל-Wi-Fi.</span><span class="en">Nothing to do. If <span class="ui">Upload on Wi-Fi only</span> is on, uploads wait for Wi-Fi.</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+<footer>
+  <span class="he">ExoTerra 0.5 · מודול כלונסאות · קופסת ExoterraPile · נובמבר 2026</span>
+  <span class="en">ExoTerra 0.5 · Pile module · ExoterraPile box · November 2026</span>
+</footer>
+</div>
+</div>
+
+<script>
+(() => {
+  const app = document.getElementById('app');
+  const $ = id => document.getElementById(id);
+  const SECTIONS = ['need','setup','connect','plans','start','spread','monitor','record','summary','files','poweroff','trouble'];
+
+  function setLang(l, push) {
+    const lang = l === 'en' ? 'en' : 'he';
+    app.dataset.lang = lang;
+    app.dir = lang === 'he' ? 'rtl' : 'ltr';
+    app.lang = lang;
+    document.documentElement.lang = lang;
+    $('btn-he').setAttribute('aria-pressed', lang === 'he');
+    $('btn-en').setAttribute('aria-pressed', lang === 'en');
+    try { localStorage.setItem('guide-lang', lang); } catch (e) {}
+    if (push && location.hash.slice(1) !== lang && !SECTIONS.includes(location.hash.slice(1))) {
+      try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+    }
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set, true)));
+  let start = location.hash.slice(1);
+  if (start !== 'en' && start !== 'he') {
+    try { start = new URLSearchParams(location.search).get('lang'); } catch (e) { start = null; }
+  }
+  if (start !== 'en' && start !== 'he') {
+    try { start = localStorage.getItem('guide-lang'); } catch (e) { start = null; }
+  }
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'en' || h === 'he') setLang(h, false); });
+  setLang(start === 'en' ? 'en' : 'he', false);
+})();
+</script>
+</body>
+</html>
